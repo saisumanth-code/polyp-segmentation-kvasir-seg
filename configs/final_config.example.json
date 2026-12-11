@@ -1,0 +1,2 @@
+{"unet": {"flags": ["--aug", "strong"], "loss": "bce=0.5,dice=0.5"},
+ "segformer": {"flags": [], "loss": "bce=0.5,dice=0.5"}}

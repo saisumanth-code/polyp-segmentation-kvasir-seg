@@ -1,0 +1,11 @@
+{
+  "_note": "Reference copy of the settings used for the reported runs (documentation only; the code reads its settings from command-line flags and the defaults in src/train.py). Check the epoch numbers against the commands you actually typed.",
+  "data": {"dataset": "Kvasir-SEG (1000 images)", "split": "80/10/10 random, seed 42 (configs/splits.json)", "input_size": "192x192 (area resize, masks thresholded at 127)", "normalisation": "ImageNet mean/std"},
+  "common": {"optimizer": "AdamW", "learning_rate": 0.0003, "weight_decay": 0.0001, "batch_size": 8, "scheduler": "linear warm-up (1 epoch) then cosine decay to 1% of base LR", "baseline_augmentation": "random h-flip, v-flip, rot90", "epochs_ablation_runs": 12, "epochs_final_runs": 30, "seeds_final": [0, 1, 2], "selection_metric": "validation mIoU at threshold 0.5 (best epoch)"},
+  "unet": {"library": "segmentation_models_pytorch", "encoder": "ResNet-18, ImageNet weights", "final_extras": ["SCSE decoder attention", "strong augmentation", "encoder LR x0.1"]},
+  "segformer": {"library": "HuggingFace transformers", "encoder": "MiT-B0 (nvidia/mit-b0, ImageNet-1k)", "decoder": "all-MLP head, random init, 1 output channel", "final_extras": ["strong augmentation", "encoder LR x0.1"]},
+  "strong_augmentation": "baseline + affine (rot +-30 deg, scale 0.8-1.2, shift +-10%), colour jitter, mild elastic",
+  "loss_agent": {"library": "Optuna", "sampler": "TPE (seed 0)", "pruner": "median", "objective": "max validation mIoU (best threshold on grid 0.3-0.7)", "proxy_run": "4 epochs, 400 training images, 192 px", "components": ["bce", "dice", "boundary", "focal_tversky"], "weights_normalised_to_sum_1": true, "max_trials": 20, "patience": 8},
+  "threshold_agent": {"objective": "max validation mIoU", "search_space": {"threshold": "0.10-0.90", "min_area": "0 - 5% of image", "fill_holes": [false, true], "keep_largest": [false, true]}, "max_trials": 150, "patience": 40},
+  "inference": {"tta": "mean of identity, horizontal flip, vertical flip", "post_processing": "agent-selected threshold, min component area, hole filling, keep-largest"}
+}

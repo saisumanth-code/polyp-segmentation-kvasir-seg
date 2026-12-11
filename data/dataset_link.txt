@@ -1,0 +1,5 @@
+Download it from https://datasets.simula.no/kvasir-seg/ (Jha et al., MMM 2020)
+and unzip so that these two folders exist:
+    data/Kvasir-SEG/images/*.jpg   (1000 files)
+    data/Kvasir-SEG/masks/*.jpg    (1000 files)
+(or set the environment variable KVASIR_DIR to the folder that contains images/ and masks/).

@@ -1,0 +1,14 @@
+torch
+torchvision
+segmentation-models-pytorch
+transformers
+optuna
+numpy
+scipy
+opencv-python
+scikit-image
+scikit-learn
+pandas
+matplotlib
+tabulate
+openpyxl

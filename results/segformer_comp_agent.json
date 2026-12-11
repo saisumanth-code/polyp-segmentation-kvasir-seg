@@ -1,0 +1,71 @@
+{
+ "name": "segformer_comp_agent",
+ "group": "segformer_comp_agent",
+ "runs": [
+  "runs/segformer_comp_agent"
+ ],
+ "tta": 0,
+ "post": {
+  "thr": 0.5,
+  "min_area": 0,
+  "fill_holes": false,
+  "keep_largest": false
+ },
+ "val": {
+  "mIoU": 0.8879049552635774,
+  "mDice": 0.9388387526354391,
+  "mPrecision": 0.9460542869879229,
+  "mRecall": 0.9319669173863125,
+  "PixelAcc": 0.96982421875,
+  "IoU_background": 0.9653539756032687,
+  "IoU_polyp": 0.8104559349238859,
+  "fg_IoU": 0.8104559349238859,
+  "fg_F1": 0.8953058942668589,
+  "fg_Precision": 0.9129177199033421,
+  "fg_Recall": 0.8783607350543202,
+  "img_mean_IoU": 0.8202318239115556,
+  "img_mean_Dice": 0.8914778184254153,
+  "BoundaryF1": 0.6798860497138743,
+  "HD95": 12.476104244179442,
+  "confusion": [
+   [
+    3099518,
+    45371
+   ],
+   [
+    65869,
+    475642
+   ]
+  ]
+ },
+ "test": {
+  "mIoU": 0.8484703966691793,
+  "mDice": 0.9150374765917064,
+  "mPrecision": 0.9234366955446653,
+  "mRecall": 0.9071720676831583,
+  "PixelAcc": 0.9531792534722222,
+  "IoU_background": 0.9454570390440382,
+  "IoU_polyp": 0.7514837542943205,
+  "fg_IoU": 0.7514837542943205,
+  "fg_F1": 0.8581110186741026,
+  "fg_Precision": 0.879573157886754,
+  "fg_Recall": 0.8376713109268245,
+  "img_mean_IoU": 0.7828310333313533,
+  "img_mean_Dice": 0.8592465246742776,
+  "BoundaryF1": 0.6460256404802766,
+  "HD95": 20.26120874022155,
+  "confusion": [
+   [
+    2991878,
+    71459
+   ],
+   [
+    101141,
+    521922
+   ]
+  ]
+ },
+ "params_total": 3714401,
+ "params_trainable": 3714401,
+ "train_time_per_epoch": 5.522681136926015
+}

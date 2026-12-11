@@ -1,0 +1,18 @@
+{
+ "model": "unet",
+ "best_val_mIoU": 0.8420547144876271,
+ "weights": {
+  "bce": 0.17660310472827,
+  "dice": 0.2692449274061814,
+  "boundary": 0.18241091619631808,
+  "focal_tversky": 0.37174105166923044
+ },
+ "loss_string": "bce=0.1766,dice=0.2692,boundary=0.1824,focal_tversky=0.3717",
+ "n_trials_run": 10,
+ "budget": {
+  "proxy_epochs": 4,
+  "proxy_train": 400,
+  "n_trials": 20,
+  "patience": 8
+ }
+}

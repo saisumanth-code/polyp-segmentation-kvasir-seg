@@ -1,0 +1,29 @@
+{
+ "unet": {
+  "params_total": 14328209,
+  "params_trainable": 14328209,
+  "GFLOPs": 6.072827904,
+  "GMACs": 3.036413952,
+  "inference_ms_cpu": 61.42698526382446,
+  "inference_ms_device": 10.075175762176514,
+  "size": 192
+ },
+ "unet_scse": {
+  "params_total": 14442200,
+  "params_trainable": 14442200,
+  "GFLOPs": 6.079240512,
+  "GMACs": 3.039620256,
+  "inference_ms_cpu": 72.0801830291748,
+  "inference_ms_device": 9.824764728546143,
+  "size": 192
+ },
+ "segformer": {
+  "params_total": 3714401,
+  "params_trainable": 3714401,
+  "GFLOPs": 1.89075456,
+  "GMACs": 0.94537728,
+  "inference_ms_cpu": 46.12797498703003,
+  "inference_ms_device": 8.272159099578857,
+  "size": 192
+ }
+}

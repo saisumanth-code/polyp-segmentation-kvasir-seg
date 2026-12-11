@@ -1,0 +1,71 @@
+{
+ "name": "segformer_loss_tversky",
+ "group": "segformer_loss_tversky",
+ "runs": [
+  "runs/segformer_loss_tversky"
+ ],
+ "tta": 0,
+ "post": {
+  "thr": 0.5,
+  "min_area": 0,
+  "fill_holes": false,
+  "keep_largest": false
+ },
+ "val": {
+  "mIoU": 0.8766346820531197,
+  "mDice": 0.9321526671904442,
+  "mPrecision": 0.9245282860390458,
+  "mRecall": 0.9402219873781343,
+  "PixelAcc": 0.96535888671875,
+  "IoU_background": 0.9600501668369553,
+  "IoU_polyp": 0.7932191972692841,
+  "fg_IoU": 0.7932191972692841,
+  "fg_F1": 0.8846873806361197,
+  "fg_Precision": 0.8656069210951333,
+  "fg_Recall": 0.9046279761629957,
+  "img_mean_IoU": 0.7922170563019095,
+  "img_mean_Dice": 0.8739699257813544,
+  "BoundaryF1": 0.6125414665209522,
+  "HD95": 15.698978049492204,
+  "confusion": [
+   [
+    3068833,
+    76056
+   ],
+   [
+    51645,
+    489866
+   ]
+  ]
+ },
+ "test": {
+  "mIoU": 0.8258619224491883,
+  "mDice": 0.9006196698289998,
+  "mPrecision": 0.9064701597366809,
+  "mRecall": 0.895045628477814,
+  "PixelAcc": 0.9449492730034722,
+  "IoU_background": 0.9360963138532249,
+  "IoU_polyp": 0.7156275310451518,
+  "fg_IoU": 0.7156275310451518,
+  "fg_F1": 0.8342457999717398,
+  "fg_Precision": 0.8493615223675063,
+  "fg_Recall": 0.8196586862002719,
+  "img_mean_IoU": 0.7532715403622346,
+  "img_mean_Dice": 0.8426559935805344,
+  "BoundaryF1": 0.5704804096666914,
+  "HD95": 21.899316624308188,
+  "confusion": [
+   [
+    2972762,
+    90575
+   ],
+   [
+    112364,
+    510699
+   ]
+  ]
+ },
+ "params_total": 3714401,
+ "params_trainable": 3714401,
+ "train_time_per_epoch": 5.083738605181376
+}

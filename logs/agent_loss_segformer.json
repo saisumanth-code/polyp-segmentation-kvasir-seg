@@ -1,0 +1,18 @@
+{
+ "model": "segformer",
+ "best_val_mIoU": 0.853114450811332,
+ "weights": {
+  "bce": 0.34389290839676195,
+  "dice": 0.5603541372383521,
+  "boundary": 0.04300507095370889,
+  "focal_tversky": 0.052747883411177005
+ },
+ "loss_string": "bce=0.3439,dice=0.5604,boundary=0.0430,focal_tversky=0.0527",
+ "n_trials_run": 12,
+ "budget": {
+  "proxy_epochs": 4,
+  "proxy_train": 400,
+  "n_trials": 20,
+  "patience": 8
+ }
+}

@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+
+# Dataset and locally downloaded assets
+data/Kvasir-SEG/images/
+data/Kvasir-SEG/masks/
+
+# Locally trained model weights and transient run outputs
+models/*.pt
+models/*.pth
+models/*.ckpt
+cache/
+runs/

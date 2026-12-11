@@ -1,0 +1,45 @@
+{
+ "seed": 42,
+ "train": {
+  "n_images": 800,
+  "min_res": [
+   393,
+   332
+  ],
+  "max_res": [
+   1072,
+   1920
+  ],
+  "polyp_pixel_pct": 15.293324788411459,
+  "background_pixel_pct": 84.70667521158855,
+  "median_polyp_area_pct_per_image": 11.676703559027779
+ },
+ "val": {
+  "n_images": 100,
+  "min_res": [
+   352,
+   401
+  ],
+  "max_res": [
+   1070,
+   1348
+  ],
+  "polyp_pixel_pct": 14.68942599826389,
+  "background_pixel_pct": 85.31057400173611,
+  "median_polyp_area_pct_per_image": 10.944281684027777
+ },
+ "test": {
+  "n_images": 100,
+  "min_res": [
+   421,
+   396
+  ],
+  "max_res": [
+   1070,
+   1348
+  ],
+  "polyp_pixel_pct": 16.90166558159722,
+  "background_pixel_pct": 83.09833441840277,
+  "median_polyp_area_pct_per_image": 11.604817708333332
+ }
+}

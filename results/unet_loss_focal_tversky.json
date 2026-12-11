@@ -1,0 +1,71 @@
+{
+ "name": "unet_loss_focal_tversky",
+ "group": "unet_loss_focal_tversky",
+ "runs": [
+  "runs/unet_loss_focal_tversky"
+ ],
+ "tta": 0,
+ "post": {
+  "thr": 0.5,
+  "min_area": 0,
+  "fill_holes": false,
+  "keep_largest": false
+ },
+ "val": {
+  "mIoU": 0.8779762524453314,
+  "mDice": 0.9329178406021643,
+  "mPrecision": 0.933481272622771,
+  "mRecall": 0.9323566582036258,
+  "PixelAcc": 0.9664176432291667,
+  "IoU_background": 0.9614052217895048,
+  "IoU_polyp": 0.7945472831011581,
+  "fg_IoU": 0.7945472831011581,
+  "fg_F1": 0.8855127870780874,
+  "fg_Precision": 0.8869038466882173,
+  "fg_Recall": 0.8841260842346693,
+  "img_mean_IoU": 0.7994297810163057,
+  "img_mean_Dice": 0.8724705669391107,
+  "BoundaryF1": 0.6875609892402149,
+  "HD95": 17.25180815267984,
+  "confusion": [
+   [
+    3083838,
+    61051
+   ],
+   [
+    62747,
+    478764
+   ]
+  ]
+ },
+ "test": {
+  "mIoU": 0.815690808893281,
+  "mDice": 0.8937594058268103,
+  "mPrecision": 0.9143814480501016,
+  "mRecall": 0.8761879104104296,
+  "PixelAcc": 0.9430262586805556,
+  "IoU_background": 0.934435707172714,
+  "IoU_polyp": 0.696945910613848,
+  "fg_IoU": 0.696945910613848,
+  "fg_F1": 0.8214120512087942,
+  "fg_Precision": 0.8734594970930495,
+  "fg_Recall": 0.7752185573529483,
+  "img_mean_IoU": 0.745839417307515,
+  "img_mean_Dice": 0.8254295419044326,
+  "BoundaryF1": 0.6340677664659129,
+  "HD95": 22.620093324387906,
+  "confusion": [
+   [
+    2993362,
+    69975
+   ],
+   [
+    140053,
+    483010
+   ]
+  ]
+ },
+ "params_total": 14328209,
+ "params_trainable": 14328209,
+ "train_time_per_epoch": 8.40350091457367
+}
