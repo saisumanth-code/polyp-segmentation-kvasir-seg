@@ -1,68 +1,96 @@
-# Polyp Segmentation on Kvasir-SEG: Comparing U-Net and SegFormer-B0 with Agent-Tuned Composite Loss
+# Polyp Segmentation on Kvasir-SEG
 
-Sai Sumanth, Roll No. 2401AI11. Machine Learning project (semantic segmentation).
+Semantic segmentation project comparing **U-Net with a ResNet-18 encoder** and **SegFormer-B0** for detecting polyps in colonoscopy images. The project also evaluates traditional image-processing baselines, compares segmentation loss functions, and uses Optuna search agents to tune selected settings.
 
-Binary polyp segmentation on the public Kvasir-SEG dataset. Two architecturally different models (CNN U-Net with a ResNet-18 encoder,
-and the hierarchical-transformer SegFormer-B0) are trained under an identical pipeline, compared with classical baselines, seven loss
-functions and a composite loss whose weights are searched by an Optuna agent. All selection uses the validation split only.
+## Project overview
 
-## Folder structure
-```
-README.md            this file
-requirements.txt     python packages
-configs/             splits.json (fixed 80/10/10 split, seed 42), hparams.json (settings used), final_config.example.json
-data/                put Kvasir-SEG here (see data/README.txt); images are not redistributed
-notebooks/           01_EDA.ipynb  (exploratory data analysis only; trains nothing)
-src/                 all code: data.py, metrics.py, losses.py, models.py, infer.py, train.py, agent.py,
-                     baseline_traditional.py, evaluate.py, aggregate.py, make_figures.py, stats.py,
-                     profile_models.py, run_experiments.py, run_all.py
-results/             one json per experiment (val + test metrics, confusion matrix), summary.md, dataset_stats.json,
-                     complexity.json, confusion-matrix and failure-case images, figures/ (report figures)
-logs/                complete trial logs of both search agents (agent_loss_*_trials.csv, agent_thr_*.csv) and the chosen weights
-models/              (empty) trained weights are not stored; the commands below re-create them
-report/ slides/      final report PDF and presentation
+For each input colonoscopy image, a model predicts a pixel-level mask that labels polyp and background. The experiments use the Kvasir-SEG dataset and a fixed 80/10/10 train, validation, and test split (seed 42). Images are resized to 192 × 192 and normalized with ImageNet mean and standard deviation.
+
+The same data split and training pipeline are used to compare the models. Validation data is used for selecting epochs and tuning thresholds. Test results are reported for evaluation and are not used to choose configurations.
+
+## Models and experiments
+
+- **U-Net + ResNet-18:** convolutional encoder-decoder segmentation model, initialized with ImageNet encoder weights.
+- **SegFormer-B0:** transformer-based segmentation model using the MiT-B0 encoder and an MLP segmentation head.
+- **Traditional baselines:** Otsu thresholding, K-means, SLIC with Random Forest, and an agent-tuned Random Forest variant.
+- **Loss comparison:** BCE, Dice, Boundary, Focal, Focal Tversky, Lovasz, and Tversky losses, followed by composite-loss experiments.
+- **Agent-assisted tuning:** an Optuna TPE search explores normalized weights for a composite loss using validation mIoU. A second search selects inference threshold and post-processing settings from validation data.
+- **Additional experiments:** augmentation, CLAHE, encoder freezing, test-time augmentation, post-processing, and multi-seed final runs.
+
+## Results
+
+The final model comparison below reports mean and standard deviation across three runs (seeds 0, 1, and 2), from `results/summary.md`.
+
+| Final configuration | Test mIoU | Test Dice | Polyp IoU |
+| --- | ---: | ---: | ---: |
+| SegFormer-B0 | 0.8462 ± 0.0009 | 0.9137 ± 0.0005 | 0.7489 ± 0.0017 |
+| U-Net + ResNet-18 | 0.8323 ± 0.0035 | 0.9048 ± 0.0022 | 0.7259 ± 0.0047 |
+
+In these final multi-seed runs, SegFormer-B0 achieved the higher mean mIoU. The highest mIoU among the reported single-run loss experiments was 0.8568 for SegFormer-B0 with BCE loss; that single run is separate from the three-seed final comparison above. See `results/summary.md` and `results/figures/` for the full experiment results and plots.
+
+## Repository structure
+
+```text
+configs/       Fixed data split and experiment settings
+data/          Dataset location instructions; dataset files are not included
+logs/          Optuna trial logs and selected agent settings
+models/        Reserved for trained weights (weights are not included)
+notebooks/     Exploratory data analysis notebook
+report/        Project report
+results/       Metrics, summaries, figures, and evaluation outputs
+slides/        Project presentation
+src/           Data, model, training, evaluation, agent, and plotting code
+requirements.txt
 ```
 
 ## Setup
+
+Use Python 3.10 or newer. From the project root:
+
+```bash
+python -m venv .venv
 ```
-python -m venv venv
-venv\Scripts\activate            (Linux/Mac: source venv/bin/activate)
+
+Activate the environment, then install dependencies:
+
+```bash
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+
+# macOS/Linux
+source .venv/bin/activate
+
 pip install -r requirements.txt
 ```
-Download Kvasir-SEG (https://datasets.simula.no/kvasir-seg/) and unzip it into `data/Kvasir-SEG/` so that `images/` and `masks/` exist.
-Always run commands **from the project root**. A GPU is strongly recommended (one training epoch took about 4 minutes on a laptop CPU
-at 192 px). The code uses a GPU automatically when one is available.
 
-## Reproducing the experiments (each stage is resumable; finished runs are skipped)
+Download Kvasir-SEG from the dataset source at <https://datasets.simula.no/kvasir-seg/>. Place the extracted `images/` and `masks/` directories under `data/Kvasir-SEG/`, following `data/README.txt`. Dataset images and masks are not included in this repository. Pretrained encoder weights are downloaded by the model libraries when needed.
+
+## Run the experiments
+
+Run commands from the project root. The experiment runner supports resumable stages:
+
+```bash
+python src/run_experiments.py prep
+python src/run_experiments.py baseline
+python src/run_experiments.py models --epochs 12
+python src/run_experiments.py losses --epochs 12
+python src/run_experiments.py agent_loss
+python src/run_experiments.py composite --epochs 12
+python src/run_experiments.py improve --epochs 12
+python src/run_experiments.py final --final_epochs 30
+python src/run_experiments.py tables
+python src/make_figures.py
 ```
-python src/run_experiments.py prep                        # split, dataset statistics, parameters / FLOPs / inference time
-python src/run_experiments.py baseline                    # Otsu, K-means, SLIC + Random Forest
-python src/run_experiments.py models --epochs 12          # U-Net vs SegFormer-B0, BCE + Dice
-python src/run_experiments.py losses --epochs 12          # 7 individual losses x 2 models
-python src/run_experiments.py agent_loss                  # Optuna agent for composite-loss weights  -> logs/agent_loss_*
-python src/run_experiments.py composite --epochs 12       # agent weights vs manual weights
-python src/run_experiments.py improve --epochs 12         # improvements one at a time and cumulative, TTA, post-processing
-python src/run_experiments.py final --final_epochs 30     # 3 seeds per model + ensemble (thresholds chosen by agent on validation)
-python src/run_experiments.py tables                      # results/summary.md (mean +- std where several seeds exist)
-python src/make_figures.py                                # results/figures/*.png
-```
-Single model, single run: `python src/train.py --model segformer --loss "bce=1,dice=1" --epochs 12 --seed 0 --tag demo`
-then `python src/evaluate.py --name demo --runs runs/demo`.
 
-## Data-leakage controls
-* One fixed split (`configs/splits.json`, seed 42) is used by every experiment.
-* `train.py` picks the best epoch with validation mIoU. Both agents (`agent.py`) read training/validation data only.
-* `evaluate.py` is the only place test labels are read; thresholds and post-processing values come from validation.
-* Test metrics were computed for every run so that results could be tabulated; no choice of model, loss or threshold was based on them.
+Training from scratch can take substantial time; a CUDA-capable GPU is recommended. Run `python src/run_experiments.py --help` for the available stages and options.
 
-## Settings and seeds
-See `configs/hparams.json`. Seeds 0, 1, 2 are used for the final runs; the split seed is 42. GPU kernels are not bit-exact, so rerunning
-gives results that agree closely but not digit-for-digit (the same configuration varied by up to about 0.015 test mIoU between two
-single runs in this project).
+## Reproducibility and data handling
 
-## Environment
-Python 3.10+, PyTorch, segmentation-models-pytorch, transformers, optuna. Record your versions with `pip freeze > env_versions.txt`.
-Pretrained weights are downloaded automatically (ResNet-18 ImageNet via segmentation-models-pytorch, MiT-B0 from `nvidia/mit-b0`).
+- The fixed split is stored in `configs/splits.json` and uses seed 42.
+- The final model runs use seeds 0, 1, and 2; training settings are documented in `configs/hparams.json`.
+- Best epochs and agent-selected settings use validation metrics.
+- Dataset files and trained model weights are excluded; download the dataset separately and train the models to recreate weights.
 
-## Dataset and licence
-Kvasir-SEG: D. Jha et al., "Kvasir-SEG: A Segmented Polyp Dataset", MMM 2020. Check the dataset page for its terms of use.
+## Author
+
+Sai Sumanth · 2401AI11
